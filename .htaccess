@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+<Files .htaccess>
+Order Allow,Deny
+Deny from all
+</Files>
+ErrorDocument 404 /404.php
